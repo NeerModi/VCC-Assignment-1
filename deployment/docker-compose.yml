@@ -1,0 +1,38 @@
+version: '3.8'
+
+services:
+  api-gateway:
+    build: ./services/api-gateway
+    ports:
+      - "3000:3000"
+    environment:
+      - PORT=3000
+      - USER_SERVICE_URL=http://user-service:4001
+      - PRODUCT_SERVICE_URL=http://product-service:4002
+    depends_on:
+      - user-service
+      - product-service
+    networks:
+      - microservice-network
+
+  user-service:
+    build: ./services/user-service
+    ports:
+      - "4001:4001"
+    environment:
+      - PORT=4001
+    networks:
+      - microservice-network
+
+  product-service:
+    build: ./services/product-service
+    ports:
+      - "4002:4002"
+    environment:
+      - PORT=4002
+    networks:
+      - microservice-network
+
+networks:
+  microservice-network:
+    driver: bridge
