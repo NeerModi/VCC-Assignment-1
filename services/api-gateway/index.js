@@ -14,7 +14,7 @@ const CATALOG_SERVICE_URL = process.env.CATALOG_SERVICE_URL || 'http://localhost
 app.use(cors());
 app.use(express.json());
 
-// Health check endpoint
+// Gateway Health check endpoint
 app.get('/api/health', (req, res) => {
   res.json({ 
     status: 'healthy',
@@ -24,7 +24,16 @@ app.get('/api/health', (req, res) => {
 });
 
 // Auth Service Routes
-app.get('/api/users', async (req, res) => {
+app.get('/api/auth/health', async (req, res) => {
+  try {
+    const response = await axios.get(`${AUTH_SERVICE_URL}/api/health`);
+    res.json(response.data);
+  } catch (error) {
+    res.status(500).json({ error: 'Failed to fetch auth service health', details: error.message });
+  }
+});
+
+app.get('/api/auth/users', async (req, res) => {
   try {
     const response = await axios.get(`${AUTH_SERVICE_URL}/api/users`);
     res.json(response.data);
@@ -34,7 +43,16 @@ app.get('/api/users', async (req, res) => {
 });
 
 // Catalog Service Routes
-app.get('/api/products', async (req, res) => {
+app.get('/api/catalog/health', async (req, res) => {
+  try {
+    const response = await axios.get(`${CATALOG_SERVICE_URL}/api/health`);
+    res.json(response.data);
+  } catch (error) {
+    res.status(500).json({ error: 'Failed to fetch catalog service health', details: error.message });
+  }
+});
+
+app.get('/api/catalog/products', async (req, res) => {
   try {
     const response = await axios.get(`${CATALOG_SERVICE_URL}/api/products`);
     res.json(response.data);
