@@ -1,5 +1,5 @@
 {
-  "name": "api-gateway",
+  "name": "gateway-service",
   "version": "1.0.0",
   "description": "API Gateway for microservice architecture",
   "main": "index.js",

@@ -1,7 +1,7 @@
 {
-  "name": "user-service",
+  "name": "catalog-service",
   "version": "1.0.0",
-  "description": "User Management Microservice",
+  "description": "Catalog Management Microservice",
   "main": "index.js",
   "scripts": {
     "start": "node index.js",

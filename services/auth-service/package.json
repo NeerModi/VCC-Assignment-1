@@ -1,7 +1,7 @@
 {
-  "name": "product-service",
+  "name": "auth-service",
   "version": "1.0.0",
-  "description": "Product Management Microservice",
+  "description": "Authentication and User Management Microservice",
   "main": "index.js",
   "scripts": {
     "start": "node index.js",

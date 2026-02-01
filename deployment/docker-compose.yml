@@ -1,38 +1,47 @@
 version: '3.8'
 
 services:
-  api-gateway:
+  gateway-service:
     build: ./services/api-gateway
+    container_name: gateway-service
     ports:
       - "3000:3000"
     environment:
       - PORT=3000
-      - USER_SERVICE_URL=http://user-service:4001
-      - PRODUCT_SERVICE_URL=http://product-service:4002
+      - USER_SERVICE_URL=http://auth-service:4001
+      - PRODUCT_SERVICE_URL=http://catalog-service:4002
     depends_on:
-      - user-service
-      - product-service
+      - auth-service
+      - catalog-service
     networks:
-      - microservice-network
+      microservice-network:
+        ipv4_address: 192.168.100.10
 
-  user-service:
+  auth-service:auth-service
+    container_name: auth
     build: ./services/user-service
     ports:
-      - "4001:4001"
+      - "5001:4001"
     environment:
       - PORT=4001
     networks:
-      - microservice-network
+      microservice-network:
+        ipv4_address: 192.168.100.11
 
-  product-service:
+  catalog-service:catalog-service
+    container_name: catalog
     build: ./services/product-service
     ports:
-      - "4002:4002"
+      - "5002:4002"
     environment:
       - PORT=4002
     networks:
-      - microservice-network
+      microservice-network:
+        ipv4_address: 192.168.100.12
 
 networks:
   microservice-network:
     driver: bridge
+    ipam:
+      config:
+        - subnet: 192.168.100.0/24

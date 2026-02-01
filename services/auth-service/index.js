@@ -18,7 +18,7 @@ let users = [
 app.get('/api/health', (req, res) => {
   res.json({ 
     status: 'healthy',
-    service: 'user-service',
+    service: 'auth-service',
     timestamp: new Date().toISOString()
   });
 });

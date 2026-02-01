@@ -19,7 +19,7 @@ let products = [
 app.get('/api/health', (req, res) => {
   res.json({ 
     status: 'healthy',
-    service: 'product-service',
+    service: 'catalog-service',
     timestamp: new Date().toISOString()
   });
 });
