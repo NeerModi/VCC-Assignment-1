@@ -7,8 +7,8 @@ const app = express();
 const PORT = process.env.PORT || 3000;
 
 // Configuration
-const USER_SERVICE_URL = process.env.USER_SERVICE_URL || 'http://localhost:4001';
-const PRODUCT_SERVICE_URL = process.env.PRODUCT_SERVICE_URL || 'http://localhost:4002';
+const AUTH_SERVICE_URL = process.env.AUTH_SERVICE_URL || 'http://localhost:4001';
+const CATALOG_SERVICE_URL = process.env.CATALOG_SERVICE_URL || 'http://localhost:4002';
 
 // Middleware
 app.use(cors());
@@ -23,59 +23,23 @@ app.get('/api/health', (req, res) => {
   });
 });
 
-// User Service Routes
+// Auth Service Routes
 app.get('/api/users', async (req, res) => {
   try {
-    const response = await axios.get(`${USER_SERVICE_URL}/api/users`);
+    const response = await axios.get(`${AUTH_SERVICE_URL}/api/users`);
     res.json(response.data);
   } catch (error) {
     res.status(500).json({ error: 'Failed to fetch users', details: error.message });
   }
 });
 
-app.get('/api/users/:id', async (req, res) => {
-  try {
-    const response = await axios.get(`${USER_SERVICE_URL}/api/users/${req.params.id}`);
-    res.json(response.data);
-  } catch (error) {
-    res.status(500).json({ error: 'Failed to fetch user', details: error.message });
-  }
-});
-
-app.post('/api/users', async (req, res) => {
-  try {
-    const response = await axios.post(`${USER_SERVICE_URL}/api/users`, req.body);
-    res.json(response.data);
-  } catch (error) {
-    res.status(500).json({ error: 'Failed to create user', details: error.message });
-  }
-});
-
-// Product Service Routes
+// Catalog Service Routes
 app.get('/api/products', async (req, res) => {
   try {
-    const response = await axios.get(`${PRODUCT_SERVICE_URL}/api/products`);
+    const response = await axios.get(`${CATALOG_SERVICE_URL}/api/products`);
     res.json(response.data);
   } catch (error) {
     res.status(500).json({ error: 'Failed to fetch products', details: error.message });
-  }
-});
-
-app.get('/api/products/:id', async (req, res) => {
-  try {
-    const response = await axios.get(`${PRODUCT_SERVICE_URL}/api/products/${req.params.id}`);
-    res.json(response.data);
-  } catch (error) {
-    res.status(500).json({ error: 'Failed to fetch product', details: error.message });
-  }
-});
-
-app.post('/api/products', async (req, res) => {
-  try {
-    const response = await axios.post(`${PRODUCT_SERVICE_URL}/api/products`, req.body);
-    res.json(response.data);
-  } catch (error) {
-    res.status(500).json({ error: 'Failed to create product', details: error.message });
   }
 });
 
@@ -88,6 +52,6 @@ app.use((err, req, res, next) => {
 // Start server
 app.listen(PORT, () => {
   console.log(`API Gateway listening on port ${PORT}`);
-  console.log(`User Service: ${USER_SERVICE_URL}`);
-  console.log(`Product Service: ${PRODUCT_SERVICE_URL}`);
+  console.log(`Auth Service: ${AUTH_SERVICE_URL}`);
+  console.log(`Catalog Service: ${CATALOG_SERVICE_URL}`);
 });

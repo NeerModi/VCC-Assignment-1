@@ -34,78 +34,6 @@ app.get('/api/products', (req, res) => {
   });
 });
 
-// Get product by ID
-app.get('/api/products/:id', (req, res) => {
-  const product = products.find(p => p.id === req.params.id);
-  if (!product) {
-    return res.status(404).json({ error: 'Product not found' });
-  }
-  console.log(`[${new Date().toISOString()}] GET /api/products/${req.params.id}`);
-  res.json({
-    success: true,
-    data: product
-  });
-});
-
-// Create product
-app.post('/api/products', (req, res) => {
-  const { name, price, category } = req.body;
-  if (!name || !price || !category) {
-    return res.status(400).json({ error: 'Name, price, and category are required' });
-  }
-  
-  const product = {
-    id: uuidv4(),
-    name,
-    price: parseFloat(price),
-    category,
-    createdAt: new Date().toISOString()
-  };
-  
-  products.push(product);
-  console.log(`[${new Date().toISOString()}] POST /api/products - Created product ${product.id}`);
-  
-  res.status(201).json({
-    success: true,
-    data: product
-  });
-});
-
-// Update product
-app.put('/api/products/:id', (req, res) => {
-  const product = products.find(p => p.id === req.params.id);
-  if (!product) {
-    return res.status(404).json({ error: 'Product not found' });
-  }
-  
-  if (req.body.name) product.name = req.body.name;
-  if (req.body.price) product.price = parseFloat(req.body.price);
-  if (req.body.category) product.category = req.body.category;
-  
-  console.log(`[${new Date().toISOString()}] PUT /api/products/${req.params.id}`);
-  res.json({
-    success: true,
-    data: product
-  });
-});
-
-// Delete product
-app.delete('/api/products/:id', (req, res) => {
-  const index = products.findIndex(p => p.id === req.params.id);
-  if (index === -1) {
-    return res.status(404).json({ error: 'Product not found' });
-  }
-  
-  const deletedProduct = products.splice(index, 1);
-  console.log(`[${new Date().toISOString()}] DELETE /api/products/${req.params.id}`);
-  
-  res.json({
-    success: true,
-    message: 'Product deleted',
-    data: deletedProduct[0]
-  });
-});
-
 // Error handling
 app.use((err, req, res, next) => {
   console.error('Error:', err);
@@ -113,6 +41,6 @@ app.use((err, req, res, next) => {
 });
 
 app.listen(PORT, () => {
-  console.log(`Product Service listening on port ${PORT}`);
+  console.log(`Catalog Service listening on port ${PORT}`);
   console.log(`API Documentation: http://localhost:${PORT}/api/products`);
 });

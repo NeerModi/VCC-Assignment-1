@@ -33,76 +33,6 @@ app.get('/api/users', (req, res) => {
   });
 });
 
-// Get user by ID
-app.get('/api/users/:id', (req, res) => {
-  const user = users.find(u => u.id === req.params.id);
-  if (!user) {
-    return res.status(404).json({ error: 'User not found' });
-  }
-  console.log(`[${new Date().toISOString()}] GET /api/users/${req.params.id}`);
-  res.json({
-    success: true,
-    data: user
-  });
-});
-
-// Create user
-app.post('/api/users', (req, res) => {
-  const { name, email } = req.body;
-  if (!name || !email) {
-    return res.status(400).json({ error: 'Name and email are required' });
-  }
-  
-  const user = {
-    id: uuidv4(),
-    name,
-    email,
-    createdAt: new Date().toISOString()
-  };
-  
-  users.push(user);
-  console.log(`[${new Date().toISOString()}] POST /api/users - Created user ${user.id}`);
-  
-  res.status(201).json({
-    success: true,
-    data: user
-  });
-});
-
-// Update user
-app.put('/api/users/:id', (req, res) => {
-  const user = users.find(u => u.id === req.params.id);
-  if (!user) {
-    return res.status(404).json({ error: 'User not found' });
-  }
-  
-  if (req.body.name) user.name = req.body.name;
-  if (req.body.email) user.email = req.body.email;
-  
-  console.log(`[${new Date().toISOString()}] PUT /api/users/${req.params.id}`);
-  res.json({
-    success: true,
-    data: user
-  });
-});
-
-// Delete user
-app.delete('/api/users/:id', (req, res) => {
-  const index = users.findIndex(u => u.id === req.params.id);
-  if (index === -1) {
-    return res.status(404).json({ error: 'User not found' });
-  }
-  
-  const deletedUser = users.splice(index, 1);
-  console.log(`[${new Date().toISOString()}] DELETE /api/users/${req.params.id}`);
-  
-  res.json({
-    success: true,
-    message: 'User deleted',
-    data: deletedUser[0]
-  });
-});
-
 // Error handling
 app.use((err, req, res, next) => {
   console.error('Error:', err);
@@ -110,6 +40,6 @@ app.use((err, req, res, next) => {
 });
 
 app.listen(PORT, () => {
-  console.log(`User Service listening on port ${PORT}`);
+  console.log(`Auth Service listening on port ${PORT}`);
   console.log(`API Documentation: http://localhost:${PORT}/api/users`);
 });
